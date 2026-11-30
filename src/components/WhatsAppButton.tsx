@@ -13,6 +13,10 @@ type WhatsAppButtonProps = {
   /** Round logo-only button, for tight spots like the footer. */
   iconOnly?: boolean;
   label?: string;
+  /** Link to open instead of the plain chat, e.g. one with a message already typed in. */
+  href?: string;
+  /** Extra screen-reader text after the label, e.g. which edition the booking is for. */
+  srDetail?: string;
   className?: string;
 };
 
@@ -21,9 +25,16 @@ type WhatsAppButtonProps = {
  * notification-style wiggle of the logo) live in index.css under .wa-btn and are switched off for
  * visitors who prefer reduced motion.
  */
-const WhatsAppButton = ({ size = 'default', iconOnly = false, label = 'WhatsApp us', className }: WhatsAppButtonProps) => (
+const WhatsAppButton = ({
+  size = 'default',
+  iconOnly = false,
+  label = 'WhatsApp us',
+  href = site.whatsapp,
+  srDetail,
+  className,
+}: WhatsAppButtonProps) => (
   <a
-    href={site.whatsapp}
+    href={href}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={iconOnly ? 'Message Aangan on WhatsApp (opens in a new tab)' : undefined}
@@ -37,7 +48,9 @@ const WhatsAppButton = ({ size = 'default', iconOnly = false, label = 'WhatsApp 
     {!iconOnly && (
       <>
         {label}
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only">
+          {srDetail ? ` ${srDetail}` : ''} (opens in a new tab)
+        </span>
       </>
     )}
   </a>

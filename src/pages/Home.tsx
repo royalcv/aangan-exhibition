@@ -8,7 +8,15 @@ import { GalleryPreview, UpcomingPreview } from '@/features/gallery';
 import SankrantiHero from '@/features/sankranti/SankrantiHero';
 import Rangoli from '@/design/Rangoli';
 import StallAvailabilityButton from '@/components/StallAvailabilityButton';
-import { editions, getPastEditions, getUpcomingEditions, liveStallEditions, stallsEdition, type Edition } from '@/data/editions';
+import {
+  editions,
+  getPastEditions,
+  getUpcomingEditions,
+  liveStallEditions,
+  stallBookingWhatsApp,
+  stallsEdition,
+  type Edition,
+} from '@/data/editions';
 import { site, stats } from '@/data/site';
 import { useNow } from '@/lib/useNow';
 import { cn } from '@/lib/utils';
@@ -59,7 +67,15 @@ const EditionCard = ({ edition, ended }: { edition: Edition; ended: boolean }) =
                 <span className="sr-only"> to {edition.venue}, {edition.city} (opens Google Maps in a new tab)</span>
               </a>
             </Button>
-            <StallAvailabilityButton edition={edition} />
+            {edition.stallAvailabilityEnabled && edition.stallsPage ? (
+              <StallAvailabilityButton edition={edition} />
+            ) : (
+              <WhatsAppButton
+                label="Book a stall on WhatsApp"
+                href={stallBookingWhatsApp(edition)}
+                srDetail={`at ${edition.venue}, ${edition.city}, ${edition.shortDate}`}
+              />
+            )}
           </div>
         </>
       )}
@@ -71,6 +87,14 @@ const Home = () => {
   const now = useNow();
   const upcoming = getUpcomingEditions(now);
   const past = getPastEditions(now);
+  // "2027", or "2027–2028" if the upcoming editions span two years; empty once none are left.
+  const years = upcoming.map((edition) => new Date(edition.startDate).getFullYear());
+  const upcomingYears =
+    years.length === 0
+      ? ''
+      : Math.min(...years) === Math.max(...years)
+        ? String(years[0])
+        : `${Math.min(...years)}–${Math.max(...years)}`;
 
   return (
     <>
@@ -89,7 +113,8 @@ const Home = () => {
               startDate: edition.startDate,
               endDate: edition.endDate,
               location: `${edition.venue}, ${edition.area}`,
-              streetAddress: edition.area.replace(`, ${edition.city}`, ''),
+              // No street to give when the area is just the city.
+              streetAddress: edition.area === edition.city ? undefined : edition.area.replace(`, ${edition.city}`, ''),
               locality: edition.city,
               description: edition.schemaDescription,
             }),
@@ -183,6 +208,7 @@ const Home = () => {
       <section id="editions" className="page-wrap scroll-mt-24 pb-16 pt-10 md:pb-24 md:pt-14" aria-labelledby="editions-heading">
         <h2 id="editions-heading" className="max-w-2xl text-3xl md:text-5xl">
           {upcoming.length > 1 ? 'Our next editions' : upcoming.length === 1 ? 'Our next edition' : 'Thank you, Vidarbha'}
+          {upcomingYears ? <span className="text-madder"> {upcomingYears}</span> : null}
         </h2>
         {upcoming.length > 0 ? (
           <div className="mt-10">

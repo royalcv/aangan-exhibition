@@ -1,4 +1,4 @@
-import { mapsLink } from './site';
+import { mapsLink, site } from './site';
 
 /**
  * Every Aangan edition, in date order. This is the one place to edit event details: the home hero,
@@ -88,7 +88,53 @@ export const editions: Edition[] = [
     schemaDescription:
       'Makar Sankranti Special Edition of Aangan Exhibition at Abhiyanta Bhavan, Shegaon Naka, Amravati, with stalls from women entrepreneurs, artisans and homegrown brands.',
   },
+  {
+    id: 'gudi-padwa-2027-mehfil-inn',
+    name: 'Gudi Padwa Special: Wedding Season Collection',
+    city: 'Amravati',
+    shortDate: '27–28 Mar',
+    dateLabel: '27th & 28th March 2027',
+    startDate: '2027-03-27T10:00:00+05:30',
+    endDate: '2027-03-28T23:59:00+05:30',
+    venue: 'Mehfil Inn',
+    area: 'Amravati',
+    description:
+      'Our Gudi Padwa Special, timed for the wedding season: bridal wear, jewellery and festive collections from Amravati’s women entrepreneurs.',
+    shop: [],
+    experience: [],
+    directions: mapsLink('Hotel Mehfil Inn, Amravati'),
+    stallAvailabilityEnabled: false,
+    schemaName: 'AANGAN Gudi Padwa Special – Wedding Season Collection, Mehfil Inn, Amravati',
+    schemaDescription:
+      'Gudi Padwa Special (Wedding Season Collection) of Aangan Exhibition at Mehfil Inn, Amravati, with stalls from women entrepreneurs, artisans and homegrown brands.',
+  },
+  {
+    id: 'gudi-padwa-2027-aurtus',
+    name: 'Gudi Padwa Special: Wedding Season Collection',
+    city: 'Amravati',
+    shortDate: '3–4 Apr',
+    dateLabel: '3rd & 4th April 2027',
+    startDate: '2027-04-03T10:00:00+05:30',
+    endDate: '2027-04-04T23:59:00+05:30',
+    venue: 'Hotel Aurtus',
+    area: 'Amravati',
+    description:
+      'Our Gudi Padwa Special, timed for the wedding season: bridal wear, jewellery and festive collections from Amravati’s women entrepreneurs.',
+    shop: [],
+    experience: [],
+    directions: mapsLink('Hotel Aurtus, Amravati'),
+    stallAvailabilityEnabled: false,
+    schemaName: 'AANGAN Gudi Padwa Special – Wedding Season Collection, Hotel Aurtus, Amravati',
+    schemaDescription:
+      'Gudi Padwa Special (Wedding Season Collection) of Aangan Exhibition at Hotel Aurtus, Amravati, with stalls from women entrepreneurs, artisans and homegrown brands.',
+  },
 ];
+
+/** WhatsApp link with a stall booking message for this edition already typed in. */
+export const stallBookingWhatsApp = (edition: Edition) =>
+  `${site.whatsapp}?text=${encodeURIComponent(
+    `Hi Aangan! I'd like to book a stall at the ${edition.name} at ${edition.venue}, ${edition.city} on ${edition.dateLabel}. Please share the stall sizes and prices.`,
+  )}`;
 
 /**
  * The Amravati edition: /stalls/amravati (live sheet: GET /api/stalls) and the home hero are about
