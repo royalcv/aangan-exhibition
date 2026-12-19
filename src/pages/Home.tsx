@@ -9,6 +9,7 @@ import SankrantiHero from '@/features/sankranti/SankrantiHero';
 import Rangoli from '@/design/Rangoli';
 import StallAvailabilityButton from '@/components/StallAvailabilityButton';
 import {
+  editionPath,
   editions,
   getPastEditions,
   getUpcomingEditions,
@@ -20,7 +21,9 @@ import {
 import { site, stats } from '@/data/site';
 import { useNow } from '@/lib/useNow';
 import { cn } from '@/lib/utils';
-import { organizationSchema, eventSchema, breadcrumbSchema, websiteSchema } from '@/lib/structuredData';
+import { categories, categoryPath } from '@/data/categories';
+import { cities, cityPath } from '@/data/cities';
+import { organizationSchema, editionEventSchema, breadcrumbSchema, websiteSchema } from '@/lib/structuredData';
 
 const unique = (lists: string[][]) => Array.from(new Set(lists.flat()));
 const shopItems = unique(editions.map((edition) => edition.shop));
@@ -55,8 +58,14 @@ const EditionCard = ({ edition, ended }: { edition: Edition; ended: boolean }) =
           {edition.experience.join(', ')}.
         </p>
       ) : null}
+      <p className="mt-4">
+        <Link to={editionPath(edition)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-madder">
+          {ended ? 'About this exhibition' : 'Dates, venue and map'}
+          <span className="sr-only">: {edition.name}, {edition.city}, {edition.shortDate}</span>
+        </Link>
+      </p>
       {ended ? (
-        <p className="mt-4 text-muted-foreground">This edition has ended.</p>
+        <p className="mt-4 text-muted-foreground">This exhibition has ended.</p>
       ) : (
         <>
           {edition.expected ? <p className="mt-4 text-muted-foreground">{edition.expected}</p> : null}
@@ -107,18 +116,7 @@ const Home = () => {
           websiteSchema,
           organizationSchema,
           breadcrumbSchema([{ name: 'Home', path: '/' }]),
-          ...upcoming.map((edition) =>
-            eventSchema({
-              name: edition.schemaName,
-              startDate: edition.startDate,
-              endDate: edition.endDate,
-              location: `${edition.venue}, ${edition.area}`,
-              // No street to give when the area is just the city.
-              streetAddress: edition.area === edition.city ? undefined : edition.area.replace(`, ${edition.city}`, ''),
-              locality: edition.city,
-              description: edition.schemaDescription,
-            }),
-          ),
+          ...upcoming.map(editionEventSchema),
         ]}
       />
 
@@ -150,6 +148,67 @@ const Home = () => {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* What AANGAN is, in plain words that search engines and AI assistants can quote, with links
+          to the category and city pages. */}
+      <section className="page-wrap py-16 md:py-24" aria-labelledby="what-heading">
+        <h2 id="what-heading" className="max-w-3xl text-3xl md:text-5xl">
+          A lifestyle and fashion exhibition in Amravati
+        </h2>
+        <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
+          <div className="space-y-5 text-lg">
+            <p>
+              AANGAN – The Grand Exhibition is a women-only lifestyle and fashion exhibition held in Amravati and
+              Akola, Maharashtra. Entry is free.
+            </p>
+            <p>
+              At every edition, women entrepreneurs from across Vidarbha sell sarees, dresses, jewellery, home decor,
+              and handmade and handicraft products. Women entrepreneurs who want to sell can{' '}
+              <Link to="/book-a-stall" className="font-semibold underline underline-offset-4 hover:text-madder">
+                book a stall
+              </Link>
+              .
+            </p>
+            <p>
+              Have a question?{' '}
+              <Link to="/faq" className="font-semibold underline underline-offset-4 hover:text-madder">
+                Read the FAQ
+              </Link>{' '}
+              or see{' '}
+              <Link to="/exhibitions" className="font-semibold underline underline-offset-4 hover:text-madder">
+                all upcoming exhibitions
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="text-2xl text-madder">Shop</h3>
+              <ul className="mt-3">
+                {categories.map((category) => (
+                  <li key={category.slug} className="border-b border-border">
+                    <Link to={categoryPath(category)} className="flex min-h-11 items-center text-lg hover:text-madder">
+                      {category.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-2xl text-madder">Cities</h3>
+              <ul className="mt-3">
+                {cities.map((city) => (
+                  <li key={city.slug} className="border-b border-border">
+                    <Link to={cityPath(city)} className="flex min-h-11 items-center text-lg hover:text-madder">
+                      Exhibitions in {city.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* What you'll find: built from the editions' shop/experience lists, so it stays hidden
@@ -207,7 +266,7 @@ const Home = () => {
       {/* Editions: what's coming up first, then the ones that just happened. */}
       <section id="editions" className="page-wrap scroll-mt-24 pb-16 pt-10 md:pb-24 md:pt-14" aria-labelledby="editions-heading">
         <h2 id="editions-heading" className="max-w-2xl text-3xl md:text-5xl">
-          {upcoming.length > 1 ? 'Our next editions' : upcoming.length === 1 ? 'Our next edition' : 'Thank you, Vidarbha'}
+          {upcoming.length > 1 ? 'Our next exhibitions' : upcoming.length === 1 ? 'Our next exhibition' : 'Thank you, Vidarbha'}
           {upcomingYears ? <span className="text-madder"> {upcomingYears}</span> : null}
         </h2>
         {upcoming.length > 0 ? (
@@ -219,7 +278,7 @@ const Home = () => {
         ) : null}
         {past.length > 0 ? (
           <>
-            {upcoming.length > 0 ? <h3 className="mt-16 text-2xl md:text-3xl">Recent editions</h3> : null}
+            {upcoming.length > 0 ? <h3 className="mt-16 text-2xl md:text-3xl">Recent exhibitions</h3> : null}
             <div className="mt-10">
               {past.map((edition) => (
                 <EditionCard key={edition.id} edition={edition} ended />
@@ -236,17 +295,20 @@ const Home = () => {
 
       {/* Stall CTA */}
       <section className="bg-primary text-primary-foreground">
-        <div className="page-wrap flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center">
+        <div className="page-wrap flex flex-col items-start gap-8 py-14">
           <div className="max-w-xl">
             <h2 className="text-3xl md:text-4xl">Want a stall at the next Aangan?</h2>
             <p className="mt-3 text-lg">See which stalls are still free, then message us to book one.</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             {/* One button per edition whose stall page is live; falls back to Amravati's once all have passed. */}
             {(liveStallEditions(now).length > 0 ? liveStallEditions(now) : [stallsEdition]).map((edition) => (
               <Button key={edition.id} asChild variant="ink" className="h-auto min-h-11 whitespace-normal py-2 text-center">
                 <Link to={edition.stallsPage ?? '/stalls'}>
-                  Check stall availability – {edition.city} ({edition.shortDate})
+                  <span>
+                    Check stall availability – {edition.city}{' '}
+                    <span className="whitespace-nowrap">({edition.shortDate})</span>
+                  </span>
                 </Link>
               </Button>
             ))}

@@ -2,3 +2,5 @@ https://aangan-exhibition.netlify.app/*  https://aanganexhibition.com/:splat  30
 http://aangan-exhibition.netlify.app/*   https://aanganexhibition.com/:splat  301!
 https://aanganexhibition.netlify.app/*   https://aanganexhibition.com/:splat  301!
 http://aanganexhibition.netlify.app/*    https://aanganexhibition.com/:splat  301!
+https://www.aanganexhibition.com/*       https://aanganexhibition.com/:splat  301!
+http://www.aanganexhibition.com/*        https://aanganexhibition.com/:splat  301!

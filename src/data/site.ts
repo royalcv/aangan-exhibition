@@ -3,6 +3,8 @@ export const site = {
   name: 'Aangan Exhibition',
   registration: 'Reg. No. 513/2025',
   phones: ['+91 9270135692', '+91 8624090385'],
+  /** Stall bookings for women entrepreneurs. */
+  stallPhone: '+91 7507374575',
   email: 'aanganexhibition@gmail.com',
   address: 'Lig 64, 8/2, Near SSC Board Office, Tope Nagar, Amravati 444602',
   whatsapp: 'https://wa.me/919270135692',

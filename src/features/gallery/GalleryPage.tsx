@@ -16,7 +16,7 @@ const GalleryPage = () => {
     <>
       <Seo
         title="Video Gallery | Aangan Exhibition Highlights, Amravati"
-        description="Watch highlights from Aangan Exhibition in Amravati: shopping, fashion, handicrafts and cultural celebrations with women entrepreneurs from across Vidarbha."
+        description="Watch highlights from Aangan Exhibition in Amravati: shopping, fashion, handicrafts and cultural celebrations with women entrepreneurs across Vidarbha."
         path="/videos"
         keywords="Aangan Exhibition videos, Amravati exhibition highlights, exhibition gallery Amravati, exhibition in Vidarbha video"
         structuredData={[
@@ -32,7 +32,7 @@ const GalleryPage = () => {
         <div className="page-wrap py-16 md:py-24">
           <h1 className="max-w-3xl text-4xl text-primary md:text-6xl">Video gallery</h1>
           <p className="mt-5 max-w-xl text-lg text-white/85">
-            Walk through past editions: the stalls, the crowds and the festival at its busiest.
+            Walk through past exhibitions: the stalls, the crowds and the festival at its busiest.
           </p>
         </div>
         <div className="dot-rule" aria-hidden="true" />
@@ -40,7 +40,7 @@ const GalleryPage = () => {
 
       <section className="page-wrap py-12 md:py-16" aria-labelledby="gallery-count">
         <h2 id="gallery-count" className="sr-only">
-          Videos from past editions
+          Videos from past exhibitions
         </h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {visible.map((video) => (

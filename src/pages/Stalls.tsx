@@ -156,7 +156,7 @@ const Stalls = ({ edition: EVENT = stallsEdition }: { edition?: Edition }) => {
     <>
       <Seo
         title={`Stall Availability | Aangan Makar Sankranti, ${EVENT.city}`}
-        description={`See which exhibitor stalls are still free at Aangan’s ${EVENT.name}, ${EVENT.dateLabel}, ${EVENT.venue}, ${EVENT.city}. Book on WhatsApp.`}
+        description={`See which exhibitor stalls are free at Aangan’s ${EVENT.name}, ${EVENT.dateLabel}, ${EVENT.venue}, ${EVENT.city}. Book on WhatsApp.`}
         path={EVENT.stallsPage ?? '/stalls'}
         keywords={`Aangan stall booking, exhibition stall ${EVENT.city}, book stall ${EVENT.city} exhibition, Makar Sankranti exhibition ${EVENT.city}, exhibitor stall Vidarbha`}
         structuredData={[
@@ -178,7 +178,7 @@ const Stalls = ({ edition: EVENT = stallsEdition }: { edition?: Edition }) => {
               className="mb-6 inline-flex min-h-11 items-center gap-2 font-semibold text-white/80 transition-colors hover:text-primary"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              All exhibitions
+              Choose another exhibition
             </Link>
             <p className="font-display text-xl text-primary">
               {EVENT.name}, {EVENT.city}
@@ -280,7 +280,7 @@ const Stalls = ({ edition: EVENT = stallsEdition }: { edition?: Edition }) => {
 
                 {(activeFilter === 'all' || activeFilter === 'available') && feed.available === 0 ? (
                   <p className="mt-10 text-lg">
-                    Every stall is booked for this edition. Message us to join the waiting list.
+                    Every stall is booked for this exhibition. Message us to join the waiting list.
                   </p>
                 ) : null}
                 {activeFilter === 'booked' && feed.booked === 0 ? (

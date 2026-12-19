@@ -5,6 +5,9 @@ import { HelmetProvider, type HelmetServerState } from 'react-helmet-async';
 import { Writable } from 'node:stream';
 import App from './App';
 
+// The page list, sitemap and llms.txt builders, for scripts/prerender.mjs.
+export { siteRoutes, buildSitemap, buildLlmsTxt } from './lib/siteRoutes';
+
 export type RenderResult = { html: string; head: string };
 
 /**

@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { name: 'Home', href: '/' },
+  { name: 'Exhibitions', href: '/exhibitions' },
   { name: 'About', href: '/about' },
   { name: 'Videos', href: '/videos' },
   { name: 'Stalls', href: '/stalls' },
@@ -41,7 +42,7 @@ const SiteHeader = () => {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <NavLink key={item.href} to={item.href} end={item.href === '/'} className={linkClass}>
               {item.name}
@@ -52,7 +53,7 @@ const SiteHeader = () => {
 
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
               <Menu className="!size-6" aria-hidden="true" />
             </Button>
           </SheetTrigger>

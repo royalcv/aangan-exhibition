@@ -14,8 +14,8 @@ type Props = {
 };
 
 /**
- * "Check Stall Availability" for one edition. Live when the edition's `stallAvailabilityEnabled`
- * flag (src/data/editions.ts) is true; otherwise a visibly disabled "Coming Soon" button that
+ * "Check stall availability" for one edition. Live when the edition's `stallAvailabilityEnabled`
+ * flag (src/data/editions.ts) is true; otherwise a visibly disabled "coming soon" button that
  * can't be clicked.
  */
 const StallAvailabilityButton = ({ edition, variant = 'outline', size, icon = false, className }: Props) => {
@@ -26,7 +26,7 @@ const StallAvailabilityButton = ({ edition, variant = 'outline', size, icon = fa
       <Button asChild variant={variant} size={size} className={className}>
         <Link to={edition.stallsPage}>
           {icon ? <LayoutGrid aria-hidden="true" /> : null}
-          Check Stall Availability
+          Check stall availability
           <span className="sr-only"> for {where}</span>
         </Link>
       </Button>
@@ -44,7 +44,7 @@ const StallAvailabilityButton = ({ edition, variant = 'outline', size, icon = fa
       )}
     >
       {icon ? <LayoutGrid aria-hidden="true" /> : null}
-      Stall Availability: Coming Soon
+      Stall availability: coming soon
       <span className="sr-only"> for {where}</span>
     </span>
   );

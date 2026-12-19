@@ -51,7 +51,7 @@ const EventCard = ({ edition }: { edition: Edition }) =>
   ) : (
     <li className={cn(cardClass, 'border-dashed border-border')}>
       <CardBody edition={edition} />
-      <span className="mt-8 self-start font-semibold text-muted-foreground">Stall availability: Coming soon</span>
+      <span className="mt-8 self-start font-semibold text-muted-foreground">Stall availability: coming soon</span>
     </li>
   );
 

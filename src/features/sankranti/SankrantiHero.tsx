@@ -401,7 +401,7 @@ const KiteScene = () => (
   </svg>
 );
 
-/** One edition: city, dates, venue, directions and stall availability (or "Coming Soon"). */
+/** One edition: city, dates, venue, directions and stall availability (or "coming soon"). */
 const EventCard = ({ edition }: { edition: Edition }) => (
   <li
     className="flex flex-col rounded-2xl border border-white/15 p-5 shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
@@ -423,7 +423,7 @@ const EventCard = ({ edition }: { edition: Edition }) => (
     <div className="mt-auto flex flex-col gap-2.5 pt-5">
       <Button asChild>
         <a href={edition.directions} target="_blank" rel="noopener noreferrer">
-          Get Directions
+          Get directions
           <span className="sr-only">
             {' '}
             to {edition.venue}, {edition.city} (opens Google Maps in a new tab)

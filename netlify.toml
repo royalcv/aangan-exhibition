@@ -11,7 +11,8 @@
 
 # The old Netlify addresses (both projects build from this repo) permanently redirect to the real
 # domain, keeping the path: see public/_redirects, which Vite copies into dist/.
-# (www.aanganexhibition.com -> aanganexhibition.com is handled by Netlify's domain settings.)
+# www.aanganexhibition.com -> aanganexhibition.com is handled by Netlify's domain settings, and
+# _redirects repeats it so the rule survives a domain-settings change.
 
 # Every route is pre-rendered to its own HTML file (scripts/prerender.mjs), so there is no
 # catch-all SPA redirect: /about serves about/index.html, and unknown URLs get dist/404.html with
@@ -20,9 +21,10 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Only this site's own scripts, styles, fonts, images and media; no framing; forms post only here.
+    # Only this site's own scripts, styles, fonts, images and media; venue maps may be framed from
+    # google.com (src/components/site/MapEmbed.tsx); nobody may frame this site; forms post only here.
     # 'unsafe-inline' for styles is needed by Motion and Radix, which set inline styles at runtime.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
